@@ -5,6 +5,9 @@
   font-family: Arial, sans-serif;
 }
 
+/* =========================
+   1. LOGIN / REGISTER THEME
+   ========================= */
 body {
   background: linear-gradient(135deg, #131126 0%, #241b4b 100%);
   color: #f5f3ff;
@@ -22,6 +25,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  perspective: 1200px;
 }
 
 .auth-card {
@@ -32,6 +36,39 @@ body {
   border-radius: 12px;
   padding: 24px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.auth-card.page-turn-out {
+  animation: pageTurnOut 0.35s ease-in forwards;
+}
+
+.auth-card.page-turn-in {
+  animation: pageTurnIn 0.35s ease-out forwards;
+}
+
+@keyframes pageTurnOut {
+  0% {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(-75deg) scale(0.98);
+  }
+}
+
+@keyframes pageTurnIn {
+  0% {
+    opacity: 0;
+    transform: rotateY(75deg) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1);
+  }
 }
 
 .auth-card h2 {
