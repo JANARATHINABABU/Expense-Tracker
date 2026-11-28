@@ -3,9 +3,11 @@ const AUTH_URL = `${API_BASE}/auth`;
 const TRANSACTIONS_URL = `${API_BASE}/transactions`;
 
 let isLoginMode = true;
+let isSwitchingAuth = false;
 
 const authContainer = document.getElementById('auth-container');
 const dashboardContainer = document.getElementById('dashboard-container');
+const authCardBox = document.getElementById('auth-card-box');
 const authForm = document.getElementById('auth-form');
 const authTitle = document.getElementById('auth-title');
 const authBtn = document.getElementById('auth-btn');
@@ -65,17 +67,33 @@ toggleConfirmPasswordBtn.addEventListener('click', () => {
 
 switchBtn.addEventListener('click', (e) => {
   e.preventDefault();
-  isLoginMode = !isLoginMode;
+  if (isSwitchingAuth) return;
+  isSwitchingAuth = true;
 
-  authTitle.textContent = isLoginMode ? 'Login' : 'Create Account';
-  passwordLabel.textContent = isLoginMode ? 'Password' : 'New Password';
-  authBtn.textContent = isLoginMode ? 'Login' : 'Register';
-  switchText.textContent = isLoginMode ? "Don't have an account?" : 'Already have an account?';
-  switchBtn.textContent = isLoginMode ? 'Register' : 'Login';
+  authCardBox.classList.remove('page-turn-in');
+  authCardBox.classList.add('page-turn-out');
 
-  confirmPasswordGroup.classList.toggle('hidden', isLoginMode);
-  confirmPasswordInput.required = !isLoginMode;
-  authForm.reset();
+  setTimeout(() => {
+    isLoginMode = !isLoginMode;
+
+    authTitle.textContent = isLoginMode ? 'Login' : 'Create Account';
+    passwordLabel.textContent = isLoginMode ? 'Password' : 'New Password';
+    authBtn.textContent = isLoginMode ? 'Login' : 'Register';
+    switchText.textContent = isLoginMode ? "Don't have an account?" : 'Already have an account?';
+    switchBtn.textContent = isLoginMode ? 'Register' : 'Login';
+
+    confirmPasswordGroup.classList.toggle('hidden', isLoginMode);
+    confirmPasswordInput.required = !isLoginMode;
+    authForm.reset();
+
+    authCardBox.classList.remove('page-turn-out');
+    authCardBox.classList.add('page-turn-in');
+
+    setTimeout(() => {
+      authCardBox.classList.remove('page-turn-in');
+      isSwitchingAuth = false;
+    }, 350);
+  }, 350);
 });
 
 authForm.addEventListener('submit', async (e) => {
