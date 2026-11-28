@@ -1,0 +1,258 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #131126 0%, #241b4b 100%);
+  color: #f5f3ff;
+  min-height: 100vh;
+  padding: 20px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.auth-wrapper {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background-color: #1e193b;
+  border: 1px solid #4c3d8f;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.auth-card h2 {
+  margin-bottom: 18px;
+  color: #e9d5ff;
+}
+
+.auth-card .form-group label {
+  color: #c4b5fd;
+}
+
+.auth-card input {
+  border: 1px solid #5b4b9e;
+  background-color: #141029;
+  color: #f5f3ff;
+}
+
+.auth-card .icon-btn {
+  border: 1px solid #5b4b9e;
+  background-color: #141029;
+  color: #e9d5ff;
+}
+
+.auth-card .btn-primary {
+  background-color: #7c3aed;
+  color: #ffffff;
+}
+
+.auth-card .btn-primary:hover {
+  background-color: #6d28d9;
+}
+
+.switch-row {
+  margin-top: 16px;
+  font-size: 14px;
+  text-align: center;
+  color: #c4b5fd;
+}
+
+.switch-row a {
+  color: #a78bfa;
+  margin-left: 6px;
+  font-weight: bold;
+}
+
+/* =========================
+   2. AFTER-LOGIN DASHBOARD THEME
+   ========================= */
+body.dashboard-mode {
+  background: #0b1320;
+  color: #f1f5f9;
+}
+
+body.dashboard-mode .card {
+  background-color: #111c2e;
+  border: 1px solid #22324d;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+body.dashboard-mode .card h2 {
+  margin-bottom: 18px;
+  color: #f8fafc;
+}
+
+body.dashboard-mode .form-group label {
+  color: #94a3b8;
+}
+
+body.dashboard-mode input,
+body.dashboard-mode select {
+  border: 1px solid #2b3f61;
+  background-color: #0b1320;
+  color: #f1f5f9;
+}
+
+body.dashboard-mode .btn-primary {
+  background-color: #10b981;
+  color: #052e16;
+}
+
+body.dashboard-mode .btn-primary:hover {
+  background-color: #059669;
+  color: #ffffff;
+}
+
+/* =========================
+   3. SHARED LAYOUT & SPACING
+   ========================= */
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+#transaction-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#transaction-form .form-group {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#transaction-form .form-group label {
+  margin-bottom: 0;
+}
+
+.password-box {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  padding: 0 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-danger {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.user-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-card h3 {
+  color: #94a3b8;
+  font-size: 15px;
+}
+
+.stat-card p {
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+}
+
+@media (max-width: 800px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid #22324d;
+}
+
+.income-text {
+  color: #22c55e;
+  font-weight: bold;
+}
+
+.expense-text {
+  color: #ef4444;
+  font-weight: bold;
+}

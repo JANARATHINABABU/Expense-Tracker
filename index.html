@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrackLedger</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="auth-container" class="auth-wrapper">
+    <div id="auth-card-box" class="card auth-card">
+      <h2 id="auth-title">Login</h2>
+      <form id="auth-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input id="username" type="text" required />
+        </div>
+
+        <div class="form-group">
+          <label id="password-label" for="password">Password</label>
+          <div class="password-box">
+            <input id="password" type="password" required />
+            <button type="button" id="toggle-password" class="icon-btn" aria-label="Toggle password">👁</button>
+          </div>
+        </div>
+
+        <div id="confirm-password-group" class="form-group hidden">
+          <label for="confirm-password">Confirm Password</label>
+          <div class="password-box">
+            <input id="confirm-password" type="password" />
+            <button type="button" id="toggle-confirm-password" class="icon-btn" aria-label="Toggle confirm password">👁</button>
+          </div>
+        </div>
+
+        <button id="auth-btn" type="submit" class="btn btn-primary full-width">Login</button>
+      </form>
+
+      <p class="switch-row">
+        <span id="switch-text">Don't have an account?</span>
+        <a href="#" id="switch-btn">Register</a>
+      </p>
+    </div>
+  </div>
+
+  <div id="dashboard-container" class="dashboard hidden">
+    <header class="topbar card">
+      <h1>₹ Expense Tracker</h1>
+      <div class="user-controls">
+        <span>Hello, <strong id="user-display"></strong></span>
+        <button id="logout-btn" type="button" class="btn btn-danger">Logout</button>
+      </div>
+    </header>
+
+    <section class="summary-grid">
+      <div class="card stat-card">
+        <h3>Total Balance</h3>
+        <p id="total-balance">₹0.00</p>
+      </div>
+      <div class="card stat-card">
+        <h3>Total Income</h3>
+        <p id="total-income" class="income-text">₹0.00</p>
+      </div>
+      <div class="card stat-card">
+        <h3>Total Expenses</h3>
+        <p id="total-expense" class="expense-text">₹0.00</p>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="card">
+        <h2>Add New Transaction</h2>
+        <form id="transaction-form">
+          <div class="form-group">
+            <label for="title">Title</label>
+            <input id="title" type="text" placeholder="e.g. Salary, Groceries" required />
+          </div>
+          <div class="form-group">
+            <label for="amount">Amount (₹)</label>
+            <input id="amount" type="number" step="0.01" min="0.01" placeholder="0.00" required />
+          </div>
+          <div class="form-group">
+            <label for="type">Type</label>
+            <select id="type">
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="category">Category</label>
+            <input id="category" type="text" placeholder="e.g. Rent, Food" required />
+          </div>
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input id="date" type="date" required />
+          </div>
+          <button type="submit" class="btn btn-primary full-width">Add Transaction</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Transaction History</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="transaction-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
